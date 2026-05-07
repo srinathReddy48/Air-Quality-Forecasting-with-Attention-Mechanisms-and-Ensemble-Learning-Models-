@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Air Quality Predictor</title>
+  <style>
+    body { font-family: Arial; margin: 40px; background: #f5f6fa; }
+    input { margin: 5px; padding: 5px; width: 100px; }
+    button { padding: 8px 16px; background: #2e86de; color: white; border: none; }
+    h2 { color: #2e86de; }
+  </style>
+</head>
+<body>
+  <h2>Enter Pollutant Values</h2>
+  <form method="post">
+    {% for f in ['PM2.5','PM10','NO','NO2','NOx','NH3','CO','SO2','O3','Benzene','Toluene','Xylene'] %}
+      <label>{{ f }}: </label>
+      <input type="number" step="any" name="{{ f }}" required><br>
+    {% endfor %}
+    <button type="submit">Predict AQI</button>
+  </form>
+
+  {% if result %}
+    <h3>{{ result }}</h3>
+  {% endif %}
+</body>
+</html>
